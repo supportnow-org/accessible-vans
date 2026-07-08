@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SupportNow Accessible Vans | Cover the cost of your wheelchair accessible van</title>
+<meta name="description" content="Wheelchair accessible vans often cost $60,000 or more, and insurance rarely covers them. Start a free SupportNow fundraiser and cover the cost of your van.">
+
+<!-- Bootstrap 5.3 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Font Awesome 6.5.1 -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<!-- DM Sans (SupportNow brand typeface) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  /* SupportNow brand tokens (from supportnow-2.0/styleguide.html) */
+  --brand:#188aec; --brand-dark:#1274c9; --brand-light:#4da6f0;
+  --brand-bg:#eef6fe; --navy:#1b2f80;
+  --give:#059669; --give-dark:#047857; --give-tint:#ecfdf5;
+  --amber:#d97706; --amber-tint:#fffbeb;
+  --rose:#db2777; --rose-tint:#fdf2f8;
+
+  /* Neutrals */
+  --ink:#111827; --body:#374151; --secondary:#6b7280; --muted:#9ca3af;
+  --border:#e8eaf0; --border-light:#f1f2f6;
+  --bg:#fbfaf8; --card:#ffffff;
+
+  /* Warm hero wash */
+  --warm-1:#fff6ef; --warm-2:#fdf1f4; --warm-3:#eef6fe;
+  --shadow:0 1px 3px rgba(17,24,39,.05);
+  --shadow-md:0 12px 32px -12px rgba(27,47,128,.18);
+  --shadow-lg:0 24px 60px -20px rgba(27,47,128,.28);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--body); background:var(--bg);
+  font-size:16.5px; line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.display{color:var(--ink); font-weight:700; letter-spacing:-.02em; line-height:1.12}
+a{text-decoration:none}
+.container-narrow{max-width:1140px}
+.eyebrow{
+  font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.12em;
+  color:var(--brand); display:inline-flex; align-items:center; gap:8px;
+}
+.eyebrow.give{color:var(--give-dark)}
+.eyebrow.amber{color:var(--amber)}
+.text-balance{text-wrap:balance}
+
+/* Nav */
+.nav-wrap{
+  position:sticky; top:0; z-index:1000; background:rgba(251,250,248,.85);
+  backdrop-filter:saturate(180%) blur(12px); border-bottom:1px solid var(--border-light);
+}
+.brand-lockup{display:flex; align-items:center; gap:11px}
+.brand-logo{height:28px; width:auto; display:block; flex-shrink:0}
+.footer .brand-logo{height:26px}
+.vertical-tag{
+  font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+  color:var(--secondary); border-left:1px solid var(--border); margin-left:9px;
+  padding-left:9px; line-height:1.3;
+}
+.nav-link-x{color:var(--body); font-weight:600; font-size:14px; padding:7px 9px; border-radius:8px; white-space:nowrap}
+.nav-link-x:hover{color:var(--brand); background:var(--brand-bg)}
+
+/* Buttons */
+.btn{font-weight:600; border-radius:50px; padding:13px 26px; font-size:15.5px; transition:.18s; border:1.5px solid transparent; white-space:nowrap}
+.btn-lg-x{padding:16px 32px; font-size:16.5px}
+.btn-sm-x{padding:8px 16px; font-size:13.5px}
+.btn-brand{background:var(--brand); color:#fff}
+.btn-brand:hover{background:var(--brand-dark); color:#fff; transform:translateY(-1px); box-shadow:0 10px 24px -10px rgba(24,138,236,.6)}
+.btn-ghost{background:#fff; color:var(--ink); border-color:var(--border)}
+.btn-ghost:hover{border-color:var(--brand); color:var(--brand)}
+.btn-white{background:#fff; color:var(--navy)}
+.btn-white:hover{background:#fff; color:var(--brand); transform:translateY(-1px)}
+
+/* Hero */
+.hero{
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(1200px 520px at 12% -10%, var(--warm-1) 0%, transparent 55%),
+    radial-gradient(1100px 520px at 95% 0%, var(--warm-3) 0%, transparent 55%),
+    radial-gradient(900px 600px at 70% 110%, var(--warm-2) 0%, transparent 60%);
+  padding:84px 0 72px;
+}
+.hero h1{font-size:clamp(2.4rem,5vw,3.6rem)}
+.hero .lede{font-size:clamp(1.05rem,1.6vw,1.28rem); color:var(--body); max-width:620px}
+.pill-badge{
+  display:inline-flex; align-items:center; gap:9px; background:#fff; border:1px solid var(--border);
+  border-radius:50px; padding:7px 16px 7px 8px; font-size:13.5px; font-weight:600; color:var(--secondary);
+  box-shadow:var(--shadow);
+}
+.pill-badge .dot{width:9px; height:9px; border-radius:50%; background:var(--give); box-shadow:0 0 0 4px var(--give-tint)}
+
+/* Mock fundraiser card */
+.fund-card{
+  background:#fff; border:1px solid var(--border); border-radius:22px; overflow:hidden;
+  box-shadow:var(--shadow-lg); max-width:460px; margin-left:auto;
+}
+.fund-card .fund-cover{height:185px; width:100%; object-fit:cover; display:block}
+.fund-card .fund-body{padding:24px 26px 26px}
+.fund-card h3{font-size:1.22rem; margin-bottom:4px}
+.fund-card .fund-loc{font-size:13.5px; color:var(--muted); margin-bottom:16px}
+.fund-bar{height:10px; border-radius:50px; background:var(--border-light); overflow:hidden; margin-bottom:10px}
+.fund-bar span{display:block; height:100%; width:47%; border-radius:50px; background:linear-gradient(90deg,var(--give) 0%,#34d399 100%)}
+.fund-nums{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px}
+.fund-nums .raised{font-size:1.35rem; font-weight:700; color:var(--ink); letter-spacing:-.02em}
+.fund-nums .raised small{font-size:.85rem; font-weight:500; color:var(--secondary)}
+.fund-nums .backers{font-size:13.5px; color:var(--secondary)}
+.fund-update{
+  background:var(--give-tint); border-radius:12px; padding:12px 14px; font-size:13.5px; color:var(--give-dark);
+  display:flex; gap:10px; align-items:flex-start;
+}
+.fund-badge-float{
+  position:absolute; background:#fff; border:1px solid var(--border); border-radius:14px; padding:10px 16px;
+  box-shadow:var(--shadow-md); font-size:13.5px; font-weight:600; color:var(--ink); display:flex; gap:9px; align-items:center;
+}
+
+/* Trust strip */
+.trust-strip{border-top:1px solid var(--border-light); border-bottom:1px solid var(--border-light); background:#fff}
+.stat-num{font-size:1.9rem; font-weight:700; color:var(--navy); line-height:1; letter-spacing:-.02em}
+.stat-lbl{font-size:13.5px; color:var(--secondary); font-weight:500}
+
+/* Sections */
+section{scroll-margin-top:80px}
+.sec{padding:84px 0}
+.sec-head{max-width:700px; margin:0 auto 52px; text-align:center}
+.sec-head h2{font-size:clamp(1.9rem,3.2vw,2.6rem); margin:14px 0 12px}
+.sec-head p{font-size:1.08rem; color:var(--secondary)}
+
+/* Why a van (problem cards) */
+.problem{background:linear-gradient(180deg,#fff 0%,var(--warm-1) 100%)}
+.problem-card{
+  background:#fff; border:1px solid var(--border); border-radius:16px; padding:22px 22px;
+  box-shadow:var(--shadow); height:100%;
+}
+.problem-card i{color:var(--brand); font-size:18px; margin-right:10px}
+.problem-card h4{font-size:1.06rem; margin-bottom:4px; display:flex; align-items:center}
+.problem-card p{font-size:14.5px; color:var(--secondary); margin:0}
+
+/* Steps */
+.step{text-align:center; padding:0 12px}
+.step-num{
+  width:56px; height:56px; border-radius:50%; margin:0 auto 18px; display:flex; align-items:center; justify-content:center;
+  font-size:21px; font-weight:700; color:#fff; background:var(--brand); box-shadow:0 10px 22px -10px rgba(24,138,236,.6);
+}
+.step h4{font-size:1.18rem; margin-bottom:8px}
+.step p{font-size:15px; color:var(--secondary)}
+.step-connect{position:relative}
+@media(min-width:768px){
+  .step-connect::after{
+    content:""; position:absolute; top:28px; left:60%; width:80%; height:2px;
+    background:repeating-linear-gradient(90deg,var(--border) 0 8px,transparent 8px 16px);
+  }
+}
+
+/* Van options */
+.options{background:#fff}
+.option-card{
+  border:1px solid var(--border); border-radius:18px; background:var(--card); transition:.18s; height:100%;
+  padding:24px 24px 22px; box-shadow:var(--shadow); display:flex; flex-direction:column;
+}
+.option-card:hover{border-color:var(--brand-light); box-shadow:var(--shadow-md); transform:translateY(-2px)}
+.option-ic{
+  width:46px; height:46px; border-radius:13px; display:flex; align-items:center; justify-content:center;
+  font-size:19px; background:var(--brand-bg); color:var(--brand); margin-bottom:14px;
+}
+.option-card h4{font-size:1.1rem; margin:0 0 6px}
+.option-card .best-for{
+  display:inline-block; align-self:flex-start; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em;
+  background:var(--brand-bg); color:var(--brand-dark); border-radius:50px; padding:3px 11px; margin-bottom:10px;
+}
+.option-card p{font-size:14.5px; color:var(--secondary); margin:0 0 14px; flex-grow:1}
+.option-price{
+  border-top:1px solid var(--border-light); padding-top:12px; font-size:13.5px; color:var(--body);
+  display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; font-weight:600;
+}
+.option-price i{color:var(--give)}
+.option-price small{font-weight:500; color:var(--muted)}
+
+/* Photo band */
+.photo-band img{width:100%; height:360px; object-fit:cover; display:block; border-radius:22px; box-shadow:var(--shadow-md)}
+.photo-cap{font-size:13.5px; color:var(--muted); text-align:center; margin:12px 0 0}
+
+/* Makes & models */
+.model-card{
+  background:var(--card); border:1px solid var(--border); border-radius:18px; overflow:hidden;
+  box-shadow:var(--shadow); transition:.18s; height:100%; display:flex; flex-direction:column;
+}
+.model-card:hover{border-color:var(--brand-light); box-shadow:var(--shadow-md); transform:translateY(-2px)}
+.model-card img{width:100%; height:170px; object-fit:cover; display:block; border-bottom:1px solid var(--border-light)}
+.model-body{padding:20px 22px; display:flex; flex-direction:column; flex-grow:1}
+.model-body h4{font-size:1.1rem; margin:0 0 8px}
+.model-tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+.model-tag{
+  font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em;
+  background:var(--brand-bg); color:var(--brand-dark); border-radius:50px; padding:3px 11px;
+}
+.model-tag.alt{background:var(--give-tint); color:var(--give-dark)}
+.model-body p{font-size:14.5px; color:var(--secondary); margin:0 0 14px; flex-grow:1}
+
+/* The invitation */
+.invite{background:linear-gradient(180deg,var(--rose-tint) 0%,#fff 100%)}
+.eyebrow.rose{color:var(--rose)}
+.tag-rose{background:var(--rose-tint); color:var(--rose)}
+.tag-gray{background:var(--border-light); color:var(--secondary)}
+.cost-card.rose li i{color:var(--rose)}
+.cost-card.gray li i{color:var(--muted)}
+.cost-callout.invite-callout{border-left-color:var(--rose)}
+.cost-callout.invite-callout i{color:var(--rose)}
+
+/* Costs & grants */
+.costs{background:linear-gradient(180deg,var(--amber-tint) 0%,#fff 100%)}
+.cost-callout{
+  background:#fff; border:1px solid var(--border); border-left:4px solid var(--amber);
+  border-radius:14px; padding:20px 24px; box-shadow:var(--shadow); max-width:760px; margin:0 auto 44px;
+}
+.cost-callout i{color:var(--amber); font-size:20px}
+.cost-card{
+  background:#fff; border:1px solid var(--border); border-radius:20px; padding:28px 28px; height:100%;
+  box-shadow:var(--shadow);
+}
+.cost-card .tag{
+  display:inline-block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
+  padding:5px 12px; border-radius:50px; margin-bottom:14px;
+}
+.tag-amber{background:var(--amber-tint); color:var(--amber)}
+.tag-give{background:var(--give-tint); color:var(--give-dark)}
+.cost-card h3{font-size:1.3rem; margin-bottom:10px}
+.cost-card ul{list-style:none; padding:0; margin:0}
+.cost-card li{font-size:15px; color:var(--body); padding:8px 0 8px 30px; position:relative}
+.cost-card li i{position:absolute; left:0; top:11px; font-size:15px; color:var(--amber)}
+.cost-card.give li i{color:var(--give)}
+
+/* Who's behind it */
+.trust-sec{background:var(--navy); color:#fff}
+.trust-sec h2{color:#fff}
+.trust-sec .lede{color:rgba(255,255,255,.78); font-size:1.1rem}
+.trust-feat{display:flex; gap:14px; align-items:flex-start}
+.trust-feat .ic{width:44px; height:44px; border-radius:12px; background:rgba(255,255,255,.12); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0}
+.trust-feat h4{color:#fff; font-size:1.06rem; margin:0 0 3px}
+.trust-feat p{color:rgba(255,255,255,.7); font-size:14.5px; margin:0}
+
+/* Final CTA */
+.final{padding:88px 0; background:
+  radial-gradient(900px 460px at 20% 0%, var(--warm-3) 0%, transparent 60%),
+  radial-gradient(900px 460px at 90% 100%, var(--warm-2) 0%, transparent 60%), var(--bg);}
+
+/* Footer */
+.footer{background:#fff; border-top:1px solid var(--border-light); padding:40px 0 32px}
+.footer a{color:var(--secondary); font-size:14px}
+.footer a:hover{color:var(--brand)}
+.footer .small-print{font-size:13px; color:var(--muted)}
+
+.hr-soft{border:none; border-top:1px solid var(--border-light); margin:0}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <nav class="container container-narrow d-flex align-items-center justify-content-between py-3">
+    <a href="#top" class="brand-lockup">
+      <img src="logo.svg" alt="SupportNow" class="brand-logo">
+      <span class="vertical-tag d-none d-sm-inline">Accessible<br>Vans</span>
+    </a>
+    <div class="d-none d-lg-flex align-items-center gap-1">
+      <a href="#costs" class="nav-link-x">Covering costs</a>
+      <a href="#how" class="nav-link-x">How it works</a>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <a href="#options" class="btn btn-ghost btn-sm-x d-none d-md-inline">Explore van options</a>
+      <a href="start-fundraiser.html" class="btn btn-brand btn-sm-x">Start Fundraising →</a>
+    </div>
+  </nav>
+</div>
+
+<a id="top"></a>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container container-narrow">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="pill-badge mb-4"><span class="dot"></span> Accessible Vans, part of SupportNow</span>
+        <h1 class="text-balance mb-3">Cover the cost of your wheelchair accessible van.</h1>
+        <p class="lede mb-4">
+          A wheelchair accessible van often costs <strong>$60,000 or more</strong>, and insurance almost never
+          covers it. Start a fundraiser, share it with the people who know your family, and put
+          every dollar toward your van.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mb-3">
+          <a href="start-fundraiser.html" class="btn btn-brand btn-lg-x">Start Fundraising →</a>
+          <a href="#options" class="btn btn-ghost btn-lg-x">Explore van options</a>
+        </div>
+        <p class="d-flex align-items-center gap-2 mb-0" style="font-size:13.5px;color:var(--muted)">
+          <i class="fa-solid fa-shield-heart" style="color:var(--give)"></i>
+          Free to start. Every dollar you raise goes to your family.
+        </p>
+      </div>
+
+      <div class="col-lg-6 position-relative">
+        <div class="fund-card">
+          <img class="fund-cover" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Activan_boarding_ramp%2C_vehicle_has_kneeled_IMGP2887.jpg/960px-Activan_boarding_ramp%2C_vehicle_has_kneeled_IMGP2887.jpg" alt="Wheelchair ramp deployed from the side door of an accessible minivan">
+          <div class="fund-body">
+            <h3>A van for Malia</h3>
+            <div class="fund-loc"><i class="fa-solid fa-location-dot me-1"></i> Kailua, HI</div>
+            <div class="fund-bar"><span></span></div>
+            <div class="fund-nums">
+              <div class="raised">$21,340 <small>raised of $45,000</small></div>
+              <div class="backers"><i class="fa-solid fa-heart me-1" style="color:var(--rose)"></i>183 supporters</div>
+            </div>
+            <div class="fund-update">
+              <i class="fa-solid fa-bullhorn mt-1"></i>
+              <span><strong>Update from Malia's mom:</strong> Her new power chair is here. Now we need a van that can carry it. Thank you all!</span>
+            </div>
+          </div>
+        </div>
+        <div class="fund-badge-float d-none d-md-flex" style="top:18px; left:-6px">
+          <i class="fa-solid fa-circle-check" style="color:var(--give)"></i> Funds go directly to your family
+        </div>
+        <div class="fund-badge-float d-none d-md-flex" style="bottom:-14px; right:22px">
+          <i class="fa-solid fa-bolt" style="color:var(--amber)"></i> Set up in about 10 minutes
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="container container-narrow py-4">
+    <div class="row text-center g-3 align-items-center">
+      <div class="col-6 col-md-3">
+        <div class="stat-num">$60k+</div>
+        <div class="stat-lbl">what a new accessible van often costs</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-num">$0</div>
+        <div class="stat-lbl">what insurance usually pays toward it</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-num">10 min</div>
+        <div class="stat-lbl">to set up your fundraiser and share it</div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-num">Yours</div>
+        <div class="stat-lbl">every dollar raised goes to your family</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY A VAN -->
+<section class="sec problem" id="why">
+  <div class="container container-narrow">
+    <div class="sec-head">
+      <span class="eyebrow"><i class="fa-solid fa-heart"></i> Why families need a van</span>
+      <h2 class="text-balance">A wheelchair accessible van is not a nicer car. It is how your family gets through the day.</h2>
+      <p>These are the most common reasons families start a van fundraiser. If one of them is yours, you are in the right place.</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-4">
+        <div class="problem-card">
+          <h4><i class="fa-solid fa-child-reaching"></i> The lifting is catching up with you</h4>
+          <p>Your child is growing. Lifting them in and out of the car hurts your back and wears you down, every single trip.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="problem-card">
+          <h4><i class="fa-solid fa-wheelchair-move"></i> A new chair that won't fit</h4>
+          <p>Power wheelchairs weigh 300 pounds or more, and they don't fold into a trunk. A new chair often means a new vehicle.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="problem-card">
+          <h4><i class="fa-solid fa-calendar-check"></i> Appointments run your week</h4>
+          <p>Therapy, specialists, school. When every trip is a struggle, you start skipping the ones that feel optional. None of them are.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="problem-card">
+          <h4><i class="fa-solid fa-cloud-showers-heavy"></i> Transfers in a rainy parking lot</h4>
+          <p>Weather, traffic, tight parking spots. What's a minor hassle for other families is a safety risk for yours.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="problem-card">
+          <h4><i class="fa-solid fa-key"></i> Independence is on the horizon</h4>
+          <p>Your teen or adult child is ready for a job, college, and a life of their own. The right van, with the right controls, makes it possible.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="problem-card">
+          <h4><i class="fa-solid fa-house-circle-exclamation"></i> You've stopped going places</h4>
+          <p>Birthday parties, church, the beach. When leaving the house is this hard, the world quietly shrinks. It shouldn't have to.</p>
+        </div>
+      </div>
+    </div>
+    <div class="photo-band mt-5">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Activan_boarding_ramp%2C_passenger_loading_IMGP2889.jpg/960px-Activan_boarding_ramp%2C_passenger_loading_IMGP2889.jpg" alt="A man in a power wheelchair boards an accessible minivan using its side entry ramp">
+      <p class="photo-cap">A ramp changes the whole routine. Roll in, lock down, go.</p>
+    </div>
+    <p class="text-center mt-5 mb-0" style="font-size:1.12rem;color:var(--ink);font-weight:600">
+      Whatever your reason, the hardest part is paying for it. That is the part we help with.
+    </p>
+  </div>
+</section>
+
+<!-- THE INVITATION -->
+<section class="sec invite" id="invitation">
+  <div class="container container-narrow">
+    <div class="sec-head">
+      <span class="eyebrow rose"><i class="fa-solid fa-envelope-open-text"></i> The invitation</span>
+      <h2 class="text-balance">Friends and family want to participate in your family's story.</h2>
+      <p>The people who love your family see how hard you work, and they are looking for a way to show up. Your fundraiser gives them one. Every gift is someone saying they are in it with you.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="cost-card gray">
+          <span class="tag tag-gray">How it can feel</span>
+          <h3>Like asking for help</h3>
+          <ul>
+            <li><i class="fa-solid fa-circle-xmark"></i> Admitting you can't do it on your own</li>
+            <li><i class="fa-solid fa-circle-xmark"></i> Asking friends and family for money</li>
+            <li><i class="fa-solid fa-circle-xmark"></i> Feeling like you owe everyone who gives</li>
+            <li><i class="fa-solid fa-circle-xmark"></i> Being the family that needed charity</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="cost-card rose">
+          <span class="tag tag-rose">What it really is</span>
+          <h3>An invitation to be part of something</h3>
+          <ul>
+            <li><i class="fa-solid fa-circle-check"></i> Sharing what your family is working toward</li>
+            <li><i class="fa-solid fa-circle-check"></i> Giving people who already care a real way to show up</li>
+            <li><i class="fa-solid fa-circle-check"></i> Letting your community claim a piece of the win</li>
+            <li><i class="fa-solid fa-circle-check"></i> Being the family whose story people are proud to be part of</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="cost-callout invite-callout d-flex gap-3 align-items-start" style="margin-top:40px; margin-bottom:0">
+      <i class="fa-solid fa-heart mt-1"></i>
+      <div>
+        <strong style="color:var(--ink)">People want to be part of something that matters.</strong>
+        Think about the last time someone you love let you help them. It didn't feel like a burden. It felt like trust.
+        Your fundraiser hands that feeling to everyone who gives, and the van becomes something your whole community
+        built together. Every school run, every appointment, every trip to the beach carries a little bit of all of them.
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="start-fundraiser.html" class="btn btn-brand btn-lg-x">Start Fundraising →</a>
+      <p class="mb-0 mt-3" style="font-size:13.5px;color:var(--muted)">It starts with one link and your story.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec" id="how">
+  <div class="container container-narrow">
+    <div class="sec-head">
+      <span class="eyebrow"><i class="fa-solid fa-route"></i> How it works</span>
+      <h2>Start your fundraiser in three steps</h2>
+      <p>You don't need fundraising experience. Tell your story, share it, and we handle the rest.</p>
+    </div>
+    <div class="row g-4 g-md-2">
+      <div class="col-md-4 step-connect">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>Tell your story</h4>
+          <p>Set up your fundraiser in about 10 minutes. Share why your family needs a van and what it will change. We'll guide you with prompts and examples.</p>
+        </div>
+      </div>
+      <div class="col-md-4 step-connect">
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>Invite your people</h4>
+          <p>Share with family, friends, church, school, and neighbors. They've been asking how they can help. This is the answer.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>Get your van</h4>
+          <p>Funds go directly to your family as they come in. Use them for the van, the conversion, or the down payment. You decide.</p>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-5">
+      <a href="start-fundraiser.html" class="btn btn-brand btn-lg-x">Start Fundraising →</a>
+    </div>
+  </div>
+</section>
+
+<!-- VAN OPTIONS -->
+<section class="sec options" id="options">
+  <div class="container container-narrow">
+    <div class="sec-head">
+      <span class="eyebrow"><i class="fa-solid fa-compass"></i> Know your options</span>
+      <h2 class="text-balance">Know your van options before you set your goal</h2>
+      <p>Accessible vans range from a $3,000 seat modification to a $100,000 new conversion. Pick the option that fits your family, then set your fundraising goal around it.</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-4">
+        <div class="option-card">
+          <div class="option-ic"><i class="fa-solid fa-door-open"></i></div>
+          <h4>Side-entry minivan</h4>
+          <span class="best-for">Most flexible</span>
+          <p>A ramp folds out of the sliding door. Your rider can sit up front, sit mid-cabin, or drive. The most popular choice, and usually the most expensive.</p>
+          <div class="option-price"><i class="fa-solid fa-tag"></i> New: often $70,000 to $100,000+ <small>&nbsp;van + conversion</small></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="option-card">
+          <div class="option-ic"><i class="fa-solid fa-arrow-up-from-bracket"></i></div>
+          <h4>Rear-entry minivan</h4>
+          <span class="best-for">Budget-friendlier</span>
+          <p>The ramp comes out the back. You give up some seating flexibility, but it parks anywhere, handles tight spots, and typically costs $10,000 to $20,000 less than side entry.</p>
+          <div class="option-price"><i class="fa-solid fa-tag"></i> New: often $55,000 to $80,000 <small>&nbsp;van + conversion</small></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="option-card">
+          <div class="option-ic"><i class="fa-solid fa-clock-rotate-left"></i></div>
+          <h4>Used accessible van</h4>
+          <span class="best-for">Best value</span>
+          <p>Certified pre-owned converted vans can cut the price dramatically. A trusted mobility dealer will inspect the conversion, not just the vehicle.</p>
+          <div class="option-price"><i class="fa-solid fa-tag"></i> Typically $25,000 to $60,000 <small>&nbsp;age &amp; miles vary</small></div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="option-card">
+          <div class="option-ic"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+          <h4>Convert the van you own</h4>
+          <span class="best-for">Keep your vehicle</span>
+          <p>Some newer minivans can be converted after purchase. If your van qualifies (most converters want newer models with lower mileage), you only fundraise for the conversion.</p>
+          <div class="option-price"><i class="fa-solid fa-tag"></i> Conversion: often $15,000 to $35,000</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="option-card">
+          <div class="option-ic"><i class="fa-solid fa-truck-ramp-box"></i></div>
+          <h4>Full-size van with a lift</h4>
+          <span class="best-for">Bigger riders &amp; gear</span>
+          <p>For adult riders, heavier power chairs, or families hauling lots of equipment, a full-size van with a platform lift offers headroom and payload a minivan can't.</p>
+          <div class="option-price"><i class="fa-solid fa-tag"></i> Varies widely; lift alone $5,000 to $15,000</div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="option-card">
+          <div class="option-ic"><i class="fa-solid fa-chair"></i></div>
+          <h4>Transfer seats &amp; hand controls</h4>
+          <span class="best-for">Riders who can transfer</span>
+          <p>If your rider can transfer from their chair, a rotating transfer seat or hand controls might solve the problem without a full conversion.</p>
+          <div class="option-price"><i class="fa-solid fa-tag"></i> Often $3,000 to $10,000 installed</div>
+        </div>
+      </div>
+    </div>
+    <p class="text-center mt-4 mb-0" style="font-size:14px;color:var(--muted)">
+      Prices are typical U.S. ranges to help you set a goal. Your local mobility dealer can quote your exact situation.
+      Many families rent an accessible van for about $100 to $200 per day while they raise.
+    </p>
+  </div>
+</section>
+
+<!-- MAKES & MODELS -->
+<section class="sec" id="models">
+  <div class="container container-narrow">
+    <div class="sec-head">
+      <span class="eyebrow"><i class="fa-solid fa-car-side"></i> Makes and models</span>
+      <h2 class="text-balance">The vans families choose most</h2>
+      <p>Almost every accessible van starts as one of these. A conversion company lowers the floor, adds the ramp, and sells the finished van. Here is how the popular choices compare.</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-4">
+        <div class="model-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/2021_Toyota_Sienna_XLE_Hybrid%2C_front_12.21.21.jpg/960px-2021_Toyota_Sienna_XLE_Hybrid%2C_front_12.21.21.jpg" alt="Toyota Sienna minivan">
+          <div class="model-body">
+            <h4>Toyota Sienna</h4>
+            <div class="model-tags"><span class="model-tag">Side or rear entry</span><span class="model-tag alt">Hybrid</span></div>
+            <p>Every new Sienna is a hybrid, so you spend less on gas for every appointment and school run. The most popular platform for new conversions.</p>
+            <div class="option-price"><i class="fa-solid fa-tag"></i> New: often $75,000 to $105,000</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="model-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/2018_Honda_Odyssey_EX-L_3.5L%2C_front_8.23.19.jpg/960px-2018_Honda_Odyssey_EX-L_3.5L%2C_front_8.23.19.jpg" alt="Honda Odyssey minivan">
+          <div class="model-body">
+            <h4>Honda Odyssey</h4>
+            <div class="model-tags"><span class="model-tag">Side entry</span></div>
+            <p>A longtime family favorite known for comfort and reliability. Plenty of converted Odysseys on the market means more choices near you.</p>
+            <div class="option-price"><i class="fa-solid fa-tag"></i> New: often $70,000 to $100,000</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="model-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/2020_Chrysler_Pacifica_Touring-L_in_Bright_White%2C_front_left.jpg/960px-2020_Chrysler_Pacifica_Touring-L_in_Bright_White%2C_front_left.jpg" alt="Chrysler Pacifica minivan">
+          <div class="model-body">
+            <h4>Chrysler Pacifica</h4>
+            <div class="model-tags"><span class="model-tag">Side or rear entry</span></div>
+            <p>Often the lowest price for a brand new conversion. One catch: the plug-in hybrid Pacifica can't be converted, so stick with the gas version.</p>
+            <div class="option-price"><i class="fa-solid fa-tag"></i> New: often $65,000 to $95,000</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="model-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/2025_Kia_Carnival_Hybrid_EX%2C_front_right%2C_10-12-2025.jpg/960px-2025_Kia_Carnival_Hybrid_EX%2C_front_right%2C_10-12-2025.jpg" alt="Kia Carnival minivan">
+          <div class="model-body">
+            <h4>Kia Carnival</h4>
+            <div class="model-tags"><span class="model-tag">Side entry</span><span class="model-tag alt">Newest platform</span></div>
+            <p>The newest option on the list, with a strong warranty and sharp styling. Conversions started recently, so used inventory is still limited.</p>
+            <div class="option-price"><i class="fa-solid fa-tag"></i> New: often $70,000 to $95,000</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="model-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/%2705-%2707_Dodge_Grand_Caravan_Entervan_%28Orange_Julep%29.jpg/960px-%2705-%2707_Dodge_Grand_Caravan_Entervan_%28Orange_Julep%29.jpg" alt="Dodge Grand Caravan with a BraunAbility Entervan conversion">
+          <div class="model-body">
+            <h4>Dodge Grand Caravan</h4>
+            <div class="model-tags"><span class="model-tag">Used only</span><span class="model-tag alt">Budget pick</span></div>
+            <p>Out of production since 2020, but used converted Grand Caravans are everywhere. The most affordable way into your first accessible van.</p>
+            <div class="option-price"><i class="fa-solid fa-tag"></i> Used: often $20,000 to $50,000</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="model-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/2016_Ford_Transit_350_2.2.jpg/960px-2016_Ford_Transit_350_2.2.jpg" alt="Ford Transit full-size van">
+          <div class="model-body">
+            <h4>Ford Transit</h4>
+            <div class="model-tags"><span class="model-tag">Full size</span><span class="model-tag alt">Lift, not ramp</span></div>
+            <p>For heavier power chairs, more riders, or extra equipment, the Transit offers room a minivan can't. Tall roof models add standing headroom.</p>
+            <div class="option-price"><i class="fa-solid fa-tag"></i> Converted: often $60,000 to $95,000</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="model-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/2023_Ram_ProMaster_Entreprise.jpg/960px-2023_Ram_ProMaster_Entreprise.jpg" alt="Ram ProMaster full-size van">
+          <div class="model-body">
+            <h4>Ram ProMaster</h4>
+            <div class="model-tags"><span class="model-tag">Full size</span><span class="model-tag alt">Ramp friendly</span></div>
+            <p>The lowest floor of the big vans, so some conversions use a ramp instead of a lift. The wide body leaves real turning room for a power chair inside.</p>
+            <div class="option-price"><i class="fa-solid fa-tag"></i> Converted: often $60,000 to $90,000</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="model-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/2019_Mercedes-Benz_Sprinter_314_CDi_2.1.jpg/960px-2019_Mercedes-Benz_Sprinter_314_CDi_2.1.jpg" alt="Mercedes-Benz Sprinter full-size van">
+          <div class="model-body">
+            <h4>Mercedes-Benz Sprinter</h4>
+            <div class="model-tags"><span class="model-tag">Full size</span><span class="model-tag alt">Most headroom</span></div>
+            <p>Tall enough for many adults to stand inside, with space for the chair, the family, and all the gear. The premium pick, and priced like it.</p>
+            <div class="option-price"><i class="fa-solid fa-tag"></i> Converted: often $90,000 to $140,000</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="model-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/2021_Chevrolet_Express_2500_WT_Cargo_in_Summit_White%2C_Front_Left%2C_05-22-2022.jpg/960px-2021_Chevrolet_Express_2500_WT_Cargo_in_Summit_White%2C_Front_Left%2C_05-22-2022.jpg" alt="Chevrolet Express full-size van">
+          <div class="model-body">
+            <h4>Chevrolet Express</h4>
+            <div class="model-tags"><span class="model-tag">Full size</span><span class="model-tag alt">Used workhorse</span></div>
+            <p>A simple, proven van with a deep used market. A used Express with a lift is often the cheapest way to move a heavy power chair and the whole family.</p>
+            <div class="option-price"><i class="fa-solid fa-tag"></i> Used with lift: often $25,000 to $60,000</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="text-center mt-4 mb-0" style="font-size:14px;color:var(--muted)">
+      Conversion companies such as BraunAbility, VMI, and Freedom Motors build the wheelchair accessible part.
+      The same van can feel very different depending on the converter, so test the exact van you plan to buy.
+    </p>
+  </div>
+</section>
+
+<!-- COSTS & GRANTS -->
+<section class="sec costs" id="costs">
+  <div class="container container-narrow">
+    <div class="sec-head">
+      <span class="eyebrow amber"><i class="fa-solid fa-circle-info"></i> The part nobody tells you</span>
+      <h2 class="text-balance">How families actually pay for a van</h2>
+      <p>Most families are shocked twice: first by the price, then by how little help exists. Here's the honest picture.</p>
+    </div>
+
+    <div class="cost-callout d-flex gap-3 align-items-start">
+      <i class="fa-solid fa-lightbulb mt-1"></i>
+      <div>
+        <strong style="color:var(--ink)">Fundraising stacks with everything else.</strong>
+        Grants, waivers, and rebates each chip away at the cost, but they're slow, capped, and rarely cover
+        it all. A fundraiser fills the gap they leave, and nothing you raise disqualifies you from applying.
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="cost-card">
+          <span class="tag tag-amber">The hard truth</span>
+          <h3>Where the usual help falls short</h3>
+          <ul>
+            <li><i class="fa-solid fa-circle-xmark"></i> <strong>Health insurance</strong> almost never covers vehicles or vehicle modifications</li>
+            <li><i class="fa-solid fa-circle-xmark"></i> <strong>Medicaid waivers</strong> vary by state and often exclude the vehicle itself</li>
+            <li><i class="fa-solid fa-circle-xmark"></i> <strong>Nonprofit grants</strong> are real but small. Waitlists are long, and awards are often $5,000 or less</li>
+            <li><i class="fa-solid fa-circle-xmark"></i> <strong>Manufacturer rebates</strong> help ($1,000 or so) but barely dent the total</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="cost-card give">
+          <span class="tag tag-give">The good news</span>
+          <h3>Where families actually find the money</h3>
+          <ul>
+            <li><i class="fa-solid fa-circle-check"></i> <strong>Community fundraising</strong> is the single biggest source for most families</li>
+            <li><i class="fa-solid fa-circle-check"></i> <strong>State vocational rehab</strong> may help when the van supports work or school</li>
+            <li><i class="fa-solid fa-circle-check"></i> <strong>Grants plus your fundraiser</strong> stack together, so use every source you can</li>
+            <li><i class="fa-solid fa-circle-check"></i> <strong>Going used or rear-entry</strong> can cut your goal nearly in half</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO'S BEHIND IT -->
+<section class="sec trust-sec" id="about">
+  <div class="container container-narrow">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <span class="eyebrow" style="color:var(--brand-light)"><i class="fa-solid fa-shield-heart"></i> Why trust us</span>
+        <h2 class="mt-2 mb-3 text-balance">Built for families, not fine print</h2>
+        <p class="lede mb-4">
+          Accessible Vans is part of <strong>SupportNow, the Official Family Support Platform</strong>.
+          We help families rally support through life's hardest moments. Getting your family moving
+          again is exactly that. Starting a fundraiser is free, and the money raised belongs to you.
+        </p>
+        <a href="start-fundraiser.html" class="btn btn-white">Start Fundraising →</a>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-4">
+          <div class="col-sm-6"><div class="trust-feat">
+            <div class="ic"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+            <div><h4>The money is yours</h4><p>Funds go to your family as they come in. No waiting to hit your goal.</p></div>
+          </div></div>
+          <div class="col-sm-6"><div class="trust-feat">
+            <div class="ic"><i class="fa-solid fa-bolt"></i></div>
+            <div><h4>Fast to launch</h4><p>Set up in about 10 minutes with story prompts written for van fundraisers.</p></div>
+          </div></div>
+          <div class="col-sm-6"><div class="trust-feat">
+            <div class="ic"><i class="fa-solid fa-bullhorn"></i></div>
+            <div><h4>Easy for supporters</h4><p>One link to share. Updates keep everyone cheering as you get closer.</p></div>
+          </div></div>
+          <div class="col-sm-6"><div class="trust-feat">
+            <div class="ic"><i class="fa-solid fa-lock"></i></div>
+            <div><h4>Private by default</h4><p>You choose what to share about your child and your story. Always.</p></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="start">
+  <div class="container container-narrow text-center">
+    <h2 class="text-balance mb-3" style="font-size:clamp(1.9rem,3.4vw,2.7rem)">Ready to cover the cost of your van?</h2>
+    <p class="mb-4 mx-auto" style="max-width:580px;color:var(--secondary);font-size:1.1rem">
+      Set up takes about 10 minutes. Share one link, and the people who care about your family
+      can start giving today.
+    </p>
+    <div class="d-flex flex-wrap gap-3 justify-content-center">
+      <a href="start-fundraiser.html" class="btn btn-brand btn-lg-x">Start Fundraising →</a>
+      <a href="#options" class="btn btn-ghost btn-lg-x">Compare van options first</a>
+    </div>
+    <p class="d-flex align-items-center gap-2 mb-0 mt-3 justify-content-center" style="font-size:13.5px;color:var(--muted)">
+      <i class="fa-solid fa-shield-heart" style="color:var(--give)"></i>
+      Free to start. Keep what you raise, even if you don't reach your goal.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container container-narrow">
+    <div class="row g-4 align-items-start">
+      <div class="col-md-5">
+        <a href="#top" class="brand-lockup mb-3">
+          <img src="logo.svg" alt="SupportNow" class="brand-logo">
+        </a>
+        <p class="small-print mb-0" style="max-width:340px">
+          Accessible Vans is part of SupportNow, the Official Family Support Platform.
+        </p>
+      </div>
+      <div class="col-6 col-md-3">
+        <h4 style="font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--secondary)">Get started</h4>
+        <div class="d-flex flex-column gap-2 mt-2">
+          <a href="start-fundraiser.html">Start Fundraising</a>
+          <a href="#invitation">Inviting your community</a>
+          <a href="#how">How it works</a>
+          <a href="#why">Why a van</a>
+        </div>
+      </div>
+      <div class="col-6 col-md-4">
+        <h4 style="font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--secondary)">Learn</h4>
+        <div class="d-flex flex-column gap-2 mt-2">
+          <a href="#options">Van options</a>
+          <a href="#models">Makes &amp; models</a>
+          <a href="#costs">Costs &amp; grants</a>
+          <a href="#about">About SupportNow</a>
+        </div>
+      </div>
+    </div>
+    <hr class="hr-soft my-4">
+    <div class="d-flex flex-wrap justify-content-between gap-2">
+      <span class="small-print">© 2026 SupportNow, the Official Family Support Platform. All rights reserved.</span>
+      <div class="d-flex gap-3">
+        <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a>
+      </div>
+    </div>
+    <p class="small-print mt-2 mb-0">
+      Van photos via Wikimedia Commons by John Robert McPherson, Kevauto, Mr.choppers, MercurySable99, Vauxford, Elise240SX, and Bull-Doser (CC BY-SA and public domain). Model photos are for reference.
+    </p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

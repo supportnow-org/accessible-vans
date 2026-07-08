@@ -2,6 +2,8 @@
 
 Landing page for **Accessible Vans**, the part of **SupportNow, the Official Family Support Platform** that helps families fundraise for wheelchair-accessible vans.
 
+**Live:** https://supportnow-org.github.io/accessible-vans/ (repo: supportnow-org/accessible-vans, GH Pages from main)
+
 ## Pages
 - `index.html`: landing page (why families need a van, "The invitation" reframing section, how fundraising works, van options with typical price ranges, makes & models with photos, costs & grants reality check, about SupportNow)
 

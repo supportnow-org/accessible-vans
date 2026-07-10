@@ -185,6 +185,13 @@ section{scroll-margin-top:80px}
 .option-price i{color:var(--give)}
 .option-price small{font-weight:500; color:var(--muted)}
 
+/* Video */
+.video-sec{padding:72px 0}
+.video-frame{
+  width:100%; max-width:380px; aspect-ratio:9/16; border:0; border-radius:22px;
+  box-shadow:var(--shadow-lg); display:block; margin:0 auto; background:#000;
+}
+
 /* Photo band */
 .photo-band img{width:100%; height:360px; object-fit:cover; display:block; border-radius:22px; box-shadow:var(--shadow-md)}
 .photo-cap{font-size:13.5px; color:var(--muted); text-align:center; margin:12px 0 0}
@@ -298,7 +305,7 @@ section{scroll-margin-top:80px}
         </p>
         <div class="d-flex flex-wrap gap-3 mb-3">
           <a href="start-fundraiser.html" class="btn btn-brand btn-lg-x">Start Fundraising →</a>
-          <a href="https://www.supportnow.org/book-with-abby" class="btn btn-ghost btn-lg-x">Get one-on-one help</a>
+          <a href="https://www.supportnow.org/book-with-abby" class="btn btn-ghost btn-lg-x">Get 1-on-1 Help</a>
         </div>
         <p class="d-flex align-items-center gap-2 mb-0" style="font-size:13.5px;color:var(--muted)">
           <i class="fa-solid fa-shield-heart" style="color:var(--give)"></i>
@@ -357,6 +364,17 @@ section{scroll-margin-top:80px}
     </div>
   </div>
 </div>
+
+<!-- WATCH -->
+<section class="video-sec" id="watch">
+  <div class="container container-narrow">
+    <div class="sec-head" style="margin-bottom:36px">
+      <span class="eyebrow"><i class="fa-solid fa-circle-play"></i> Watch</span>
+      <h2 class="text-balance">Getting a wheelchair accessible van</h2>
+    </div>
+    <iframe class="video-frame" src="https://www.youtube.com/embed/Qv0dn9L5Df4" title="Getting A Wheelchair Accessible Van" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+  </div>
+</section>
 
 <!-- WHY A VAN -->
 <section class="sec problem" id="why">

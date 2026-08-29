@@ -27,7 +27,7 @@ If every setup gets ruled out, the softest gate (`soft: true`) is relaxed in a f
 Three money outcomes, because some families do not need a fundraiser: `raise` (normal), `cushion` (their contribution covers the low end), `covered` (it covers the whole range, so the page says so and points at 1-on-1 help instead of a fundraiser).
 
 ### Before launch
-- **Set the Formspree endpoint.** `FORMSPREE_ENDPOINT` at the top of `find-your-van.js` is `YOUR_FORM_ID`. Until it is set, submissions log to the console and the rest of the page works normally. `SEND_ANONYMOUS` (also at the top) controls whether a skipped contact step still posts the answers with no identifying fields. It is currently `true`.
+- **Formspree endpoint is set** to `https://formspree.io/f/xkjwebyl` at the top of `find-your-van.js`. `SEND_ANONYMOUS` (also at the top) controls whether a skipped contact step still posts the answers with no identifying fields. It is currently `true`.
 - **Verify every price in `COSTS` and every add-on in `buildBudget`.** They are approximate U.S. figures chosen to line up with the ranges in `index.html`. If those change, change both.
 - **Verify the funding programs in `FUNDING`**, especially the VA form number, the manufacturer rebate amounts, and the state waiver language.
 - The results CTA links to `start-fundraiser.html?goal=&setup=&path=`, which does not exist yet. When it does, read those params to prefill the goal.

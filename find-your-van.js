@@ -14,7 +14,7 @@
      Paste the Formspree form id here. Until it is set, submissions
      are logged to the console and everything else works normally.
      ────────────────────────────────────────────────────────── */
-  var FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+  var FORMSPREE_ENDPOINT = 'https://formspree.io/f/xkjwebyl';
 
   /* Send the answers even when a family skips the contact step.
      Nothing identifying is included in that case. */
